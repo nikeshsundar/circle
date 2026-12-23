@@ -18,6 +18,14 @@ Tie two windows together with a rope. Cross one out and it closes.
 
 </div>
 
+<div align="center">
+
+<a href="docs/launch.mp4?raw=true"><img src="docs/readme/launch.webp" width="100%" alt="The Circe launch film. A line becomes a rope between two windows. A pop-up is crossed out and is gone. An arrow sends a window away. Circled words are copied, a box becomes a note, a circled 5 becomes a five-minute timer. Then six windows are tied to one and taken for a walk."></a>
+
+<sub>Half a minute. <a href="docs/launch.mp4?raw=true">Download it with sound</a> (5 MB). Everything drawn, and everything that comes of it, is Circe itself. The windows and the hand are made up, and tying all six is sped up.</sub>
+
+</div>
+
 ## draw it. it happens.
 
 <table>
@@ -260,7 +268,7 @@ npm run dev        # run it, and start again on every change
 npm run typecheck  # check the types
 npm test           # run the tests
 npm run build      # bundle to out/
-npm run film       # record the film above again
+npm run film       # record the film in "watch it work" again
 ```
 
 ```
@@ -285,7 +293,7 @@ scripts/        Teaching it to read numbers, and filming it
 </details>
 
 <details>
-<summary><b>Film it again</b></summary>
+<summary><b>Film "watch it work" again</b></summary>
 <br>
 
 ```powershell
@@ -298,7 +306,7 @@ It needs Chrome, and Python with Pillow. The film is made in a hidden browser ov
 
 ## credits
 
-The number reader learned from [Pen-Based Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits) by E. Alpaydin and F. Alimoglu, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `tests/digits.json` is a sample of it. The pictures on this page are set in Inter, Instrument Serif, Geist Mono and Caveat, all under the SIL Open Font License.
+The number reader learned from [Pen-Based Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits) by E. Alpaydin and F. Alimoglu, UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `tests/digits.json` is a sample of it. The music in the launch film is ["Boulevard"](https://freemusicarchive.org/music/beat-mekanik/single/boulevard-1/) by JMHBM (Beat Mekanik), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), an excerpt, edited and mixed with sound effects. The pictures on this page are set in Inter, Instrument Serif, Geist Mono and Caveat, all under the SIL Open Font License.
 
 ---
 
