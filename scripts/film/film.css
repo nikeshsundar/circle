@@ -1,0 +1,105 @@
+#desktop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(90% 80% at 78% 8%, #6d5a9c 0%, transparent 62%),
+    radial-gradient(70% 70% at 12% 96%, #b0705c 0%, transparent 60%),
+    linear-gradient(160deg, #2b2750, #3b2f52 55%, #58405a);
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(0 0 0 / 0.38), 0 0 0 1px rgb(0 0 0 / 0.2);
+  color: #1d1c22;
+  font-size: 15px;
+}
+
+.window header {
+  display: flex;
+  align-items: center;
+  flex: 0 0 32px;
+  padding-left: 12px;
+  background: #f0eef3;
+  font-size: 12.5px;
+  color: #45424e;
+}
+
+.window header::after {
+  content: '\2013\2003\25A1\2003\2715';
+  margin-left: auto;
+  padding-right: 14px;
+  color: #6d6a76;
+  letter-spacing: 1px;
+}
+
+.window main {
+  flex: 1;
+  padding: 16px 20px;
+  line-height: 1.65;
+}
+
+.fare {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 9px 13px;
+  border: 1px solid #e2dfe8;
+  border-radius: 8px;
+  line-height: 1.35;
+}
+
+.fare small {
+  color: #6d6a76;
+}
+
+.ad main {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #e8453c;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.gone {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+#hand {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4));
+}
+
+#keys {
+  position: fixed;
+  z-index: 19;
+  left: 22px;
+  top: 18px;
+  display: flex;
+  gap: 6px;
+}
+
+#keys kbd {
+  padding: 5px 11px 7px;
+  border-radius: 7px;
+  background: #15131f;
+  box-shadow: inset 0 -3px 0 #ffcf5c;
+  color: #fdf6e3;
+  font: 600 14px 'Segoe UI', sans-serif;
+}
+
+/* The film is smaller than a screen. */
+#help {
+  bottom: 18px;
+}

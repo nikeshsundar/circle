@@ -10,8 +10,9 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["src/renderer/src/**/*.ts", "src/preload/*.d.ts", "src/shared/**/*.ts"]
+  "include": ["src/renderer/src/**/*.ts", "src/preload/*.d.ts", "src/shared/**/*.ts", "scripts/film/*.ts"]
 }

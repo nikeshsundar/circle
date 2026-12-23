@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Circe, filmed</title>
+    <link rel="stylesheet" href="../../src/renderer/src/style.css" />
+    <link rel="stylesheet" href="./film.css" />
+  </head>
+  <body>
+    <!-- The made-up part: a desktop with a few windows, and a hand. -->
+    <div id="desktop"></div>
+    <!-- The real part, the same as in src/renderer/index.html. -->
+    <canvas id="chalk"></canvas>
+    <div id="things"></div>
+    <div id="slate" hidden></div>
+    <div id="says" role="status" hidden><span></span><i></i></div>
+    <div id="help" hidden></div>
+    <div id="keys" hidden><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Z</kbd></div>
+    <svg id="hand" viewBox="0 0 24 24" width="26" height="26">
+      <path d="M4 2 20 12.5 12.6 13.8 9 21Z" fill="#fff" stroke="#15131f" stroke-width="1.6" stroke-linejoin="round" />
+    </svg>
+    <script type="module" src="./film.ts"></script>
+  </body>
+</html>
