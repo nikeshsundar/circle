@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws:"
+    />
+    <title>Circe</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="chalk"></canvas>
+    <div id="things"></div>
+    <div id="slate" hidden></div>
+    <div id="says" role="status" hidden><span></span><i></i></div>
+    <div id="help" hidden></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
