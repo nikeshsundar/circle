@@ -36,6 +36,8 @@ const DEGREES = 180 / Math.PI
 /** Too short to have been meant as anything. */
 const MIN_LINE = 40
 const MIN_LOOP = 44
+/** As flat as a loop round one line of small words, and no flatter. */
+const MIN_LOOP_HEIGHT = 14
 
 export function lookAt(strokes: Stroke[]): Shape {
   const drawn = strokes.filter((stroke) => stroke.length > 1 && pathLength(stroke) > 4)
@@ -61,18 +63,21 @@ function closed(stroke: Stroke): Stroke | null {
   const even = resample(stroke, count)
   const size = diagonal(boundsOf(even))
   if (size < MIN_LOOP) return null
-  let best = { gap: Infinity, from: 0, to: count - 1 }
-  // People start before the loop or run past where it began.
+  let best = { cost: Infinity, gap: Infinity, from: 0, to: count - 1 }
+  // People start before the loop or run past where it began. Cutting costs
+  // something, or a flat loop would be closed across its middle.
   for (let i = 0; i < count * 0.25; i++) {
     for (let j = Math.ceil(count * 0.7); j < count; j++) {
       const gap = distance(even[i]!, even[j]!)
-      if (gap < best.gap) best = { gap, from: i, to: j }
+      const cost = gap + (0.6 * size * (i + count - 1 - j)) / count
+      if (cost < best.cost) best = { cost, gap, from: i, to: j }
     }
   }
   if (best.gap > size * 0.2) return null
   const round = even.slice(best.from, best.to + 1)
   const box = boundsOf(round)
-  if (Math.min(box.width, box.height) < 0.25 * Math.max(box.width, box.height)) return null
+  const [thin, long] = [Math.min(box.width, box.height), Math.max(box.width, box.height)]
+  if (thin < Math.max(MIN_LOOP_HEIGHT, 0.05 * long)) return null
   return areaOf(round) > 0.5 * box.width * box.height ? round : null
 }
 
@@ -82,7 +87,8 @@ function loop(strokes: Stroke[]): Shape | null {
   if (!round) return null
   // Once round is a loop. Round and round is rubbing something out.
   const wound = Math.abs(turns(resample(biggest, 48)).reduce((sum, turn) => sum + turn, 0))
-  if (wound > 2 * Math.PI * 1.6) return null
+  // Even a very flat loop turns back only at its two ends.
+  if (wound > 2 * Math.PI * 1.6 || turnsBack(biggest) >= 4) return null
   const rect = boundsOf(round)
   const inside = strokes.filter((stroke) => stroke !== biggest)
   if (!inside.every((stroke) => contains(rect, centreOf(boundsOf(stroke))))) return null
@@ -139,6 +145,10 @@ function cross(strokes: Stroke[]): Shape | null {
 /** 0 lying flat, 90 standing up. */
 const slope = (a: Point, b: Point): number => Math.atan2(Math.abs(b.y - a.y), Math.abs(b.x - a.x)) * DEGREES
 
+/** How many times a path turns sharply back on itself. */
+const turnsBack = (path: Stroke): number =>
+  turns(corners(path, diagonal(boundsOf(path)) * 0.05)).filter((turn) => Math.abs(turn) > 1.9).length
+
 /** Back and forth over the same place, or round and round it. */
 function scribble(strokes: Stroke[]): Shape | null {
   if (strokes.length !== 1) return null
@@ -146,9 +156,8 @@ function scribble(strokes: Stroke[]): Shape | null {
   const rect = boundsOf(path)
   const size = diagonal(rect)
   if (size < 24 || pathLength(path) < size * 2.6) return null
-  const back = turns(corners(path, size * 0.05)).filter((turn) => Math.abs(turn) > 1.9).length
   const wound = Math.abs(turns(resample(path, 90)).reduce((sum, turn) => sum + turn, 0))
-  return back >= 4 || wound > 2 * Math.PI * 2.4 ? { kind: 'scribble', rect, path } : null
+  return turnsBack(path) >= 4 || wound > 2 * Math.PI * 2.4 ? { kind: 'scribble', rect, path } : null
 }
 
 function arrow(strokes: Stroke[]): Shape | null {

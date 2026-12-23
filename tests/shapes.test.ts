@@ -37,6 +37,25 @@ describe('a shaky drawing is understood', () => {
     expect(right, JSON.stringify(wrong)).toBeGreaterThan(0.97)
   })
 
+  it('flat circles, the kind that goes round one line of words', () => {
+    const { right, wrong } = score(9, 'circle', (hand) => {
+      const wide = hand.between(90, 420)
+      return [hand.circle(anywhere(hand), wide, Math.max(16, wide * hand.between(0.07, 0.3)))]
+    })
+    expect(right, JSON.stringify(wrong)).toBeGreaterThan(0.95)
+  })
+
+  it('flat circles from end to end, so that no word is left out', () => {
+    const hand = new Hand(dice(10))
+    const short: number[] = []
+    for (let i = 0; i < TRIES; i++) {
+      const drawn = hand.circle(anywhere(hand), 260, hand.between(22, 60))
+      const shape = lookAt([drawn])
+      if (shape.kind === 'circle' && shape.rect.width < boundsOf(drawn).width * 0.93) short.push(shape.rect.width)
+    }
+    expect(short.length / TRIES).toBeLessThan(0.02)
+  })
+
   it('boxes', () => {
     const { right, wrong } = score(2, 'box', (hand) => {
       const { x, y } = anywhere(hand)
@@ -100,6 +119,16 @@ describe('nothing is made of', () => {
       if (kind === 'cross' || kind === 'box' || kind === 'arrow') taken.add(kind)
     }
     expect([...taken]).toEqual([])
+  })
+
+  it('a line gone over twice', () => {
+    const hand = new Hand(dice(13))
+    const taken = Array.from({ length: 200 }, () => {
+      const [from, to] = turned(hand, hand.between(150, 700))
+      const beside = { x: from.x + hand.between(-9, 9), y: from.y + hand.between(-9, 9) }
+      return lookAt([hand.draw([from, to, beside])]).kind
+    })
+    expect(taken.filter((kind) => kind === 'circle' || kind === 'box').length).toBeLessThanOrEqual(6)
   })
 
   it('a dot, or nothing at all', () => {

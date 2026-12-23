@@ -297,7 +297,9 @@ async function finishStroke(): Promise<void> {
   if (!reading) return forget()
   const { says: text, wait, spell } = reading
   clearTimeout(quiet)
-  say(text, near, spell ? wait : 0)
+  // Half a number cannot be read yet, which is no reason to complain.
+  if (spell) say(text, near, wait)
+  else says.hidden = true
   waiting = window.setTimeout(() => void carryOut(near), wait)
 }
 

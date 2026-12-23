@@ -93,6 +93,9 @@ function openLayer(id: number, bounds: Rect): void {
       contextIsolation: true,
       nodeIntegration: false,
       backgroundThrottling: false,
+      // Electron fetches its spelling dictionaries from the internet. Circe has no
+      // business there.
+      spellcheck: false,
       // The bell of a timer rings without anybody having clicked anything.
       autoplayPolicy: 'no-user-gesture-required'
     }
@@ -323,6 +326,9 @@ function openTray(works: boolean): void {
   tray.setContextMenu(menu())
   tray.on('click', () => draw(!drawing))
 }
+
+// Nothing here goes online, so there is no need to go looking for a proxy.
+app.commandLine.appendSwitch('no-proxy-server')
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()
